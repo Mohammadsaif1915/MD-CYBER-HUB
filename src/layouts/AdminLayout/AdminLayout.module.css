@@ -1,4 +1,6 @@
 /* src/layouts/AdminLayout/AdminLayout.module.css */
+
+/* ── Layout Shell ─────────────────────────────────────────────────────────── */
 .adminWrapper {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -6,7 +8,7 @@
   background: var(--color-bg-dark);
 }
 
-/* Sidebar Styling */
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
 .sidebar {
   background: var(--color-card-dark);
   border-right: 1px solid var(--color-border);
@@ -16,20 +18,37 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform 0.3s ease;
 }
 
 .brand {
   font-family: 'Outfit', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
   margin-bottom: var(--space-xl);
   color: var(--color-text-main);
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .brandHighlight {
   color: var(--color-primary);
+}
+
+/* Close button visible only on mobile */
+.closeSidebar {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
 }
 
 .menu {
@@ -50,6 +69,7 @@
   color: var(--color-text-muted);
   border-radius: var(--radius-md);
   transition: var(--transition-fast);
+  text-decoration: none;
 }
 
 .menuLink:hover {
@@ -74,33 +94,79 @@
   margin-top: auto;
   cursor: pointer;
   transition: var(--transition-fast);
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
 }
 
 .logoutBtn:hover {
   background: rgba(214, 40, 40, 0.1);
 }
 
-/* Content Area */
+/* ── Backdrop (mobile overlay) ────────────────────────────────────────────── */
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  z-index: 200;
+}
+
+.backdropVisible {
+  display: block;
+}
+
+/* ── Content Area ─────────────────────────────────────────────────────────── */
 .contentArea {
   display: flex;
   flex-direction: column;
   height: 100vh;
   overflow-y: auto;
+  min-width: 0; /* prevent overflow in grid */
 }
 
+/* ── Header ───────────────────────────────────────────────────────────────── */
 .adminHeader {
-  height: 70px;
+  height: 64px;
   border-bottom: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--space-xl);
+  padding: 0 1.5rem;
   background: var(--color-card-dark);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Hamburger — hidden on desktop */
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--color-text-main);
+  flex-shrink: 0;
 }
 
 .headerTitle {
   font-family: 'Outfit', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
 }
 
@@ -108,6 +174,11 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+}
+
+.adminProfileLabel {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
 }
 
 .avatar {
@@ -120,18 +191,64 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
+/* ── Main Content ─────────────────────────────────────────────────────────── */
 .adminMain {
-  padding: var(--space-xl);
+  padding: 1.5rem;
   flex-grow: 1;
 }
 
+/* ── Responsive: Tablet ───────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .adminWrapper {
     grid-template-columns: 1fr;
   }
+
   .sidebar {
-    display: none; /* In a real project we'd use a collapsible drawer, but for skeletons we make it simple or full responsive */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 270px;
+    transform: translateX(-100%);
+    z-index: 300;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .closeSidebar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .contentArea {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+/* ── Responsive: Mobile ───────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .adminHeader {
+    padding: 0 1rem;
+  }
+
+  .adminMain {
+    padding: 1rem;
+  }
+
+  .adminProfileLabel {
+    display: none;
   }
 }
