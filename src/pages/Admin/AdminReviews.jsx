@@ -5,7 +5,7 @@ import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
 import { FaStar, FaTrash } from 'react-icons/fa';
 import { io } from 'socket.io-client';
 
-const socket = io();
+const socket = io(import.meta.env.VITE_API_URL || '');
 
 const AdminReviews = () => {
   const [reviews, setReviews] = useState([]);

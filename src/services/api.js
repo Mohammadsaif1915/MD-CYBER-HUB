@@ -1,6 +1,8 @@
 /* src/services/api.js */
 import * as store from '../utils/dataStore';
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 // Simulated latency delay helper
 const delay = (ms = 200) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -59,7 +61,7 @@ export const api = {
   // ── Reviews (Backend Integration) ─────────────────────────────────────────
   getReviews: async () => {
     try {
-      const response = await fetch('/api/reviews');
+      const response = await fetch(`${API_URL}/api/reviews`);
       if (!response.ok) throw new Error('Failed to fetch reviews');
       return await response.json();
     } catch (error) {
@@ -70,7 +72,7 @@ export const api = {
 
   submitReview: async (reviewData) => {
     try {
-      const response = await fetch('/api/reviews', {
+      const response = await fetch(`${API_URL}/api/reviews`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(reviewData),
@@ -85,7 +87,7 @@ export const api = {
 
   deleteReview: async (id) => {
     try {
-      const response = await fetch(`/api/reviews/${id}`, { method: 'DELETE' });
+      const response = await fetch(`${API_URL}/api/reviews/${id}`, { method: 'DELETE' });
       if (!response.ok) throw new Error('Failed to delete review');
       return await response.json();
     } catch (error) {
@@ -103,7 +105,7 @@ export const api = {
   // ── Contact / Enquiry (Backend Integration) ───────────────────────────────
   submitEnquiry: async (enquiryData) => {
     try {
-      const response = await fetch('/api/enquiries', {
+      const response = await fetch(`${API_URL}/api/enquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(enquiryData),
@@ -118,7 +120,7 @@ export const api = {
 
   updateEnquiryStatus: async (id, status) => {
     try {
-      const response = await fetch(`/api/enquiries/${id}/status`, {
+      const response = await fetch(`${API_URL}/api/enquiries/${id}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),
@@ -133,7 +135,7 @@ export const api = {
 
   deleteEnquiry: async (id) => {
     try {
-      const response = await fetch(`/api/enquiries/${id}`, {
+      const response = await fetch(`${API_URL}/api/enquiries/${id}`, {
         method: 'DELETE',
       });
       if (!response.ok) throw new Error('Failed to delete enquiry');
@@ -185,7 +187,7 @@ export const api = {
 
   getEnquiries: async () => {
     try {
-      const response = await fetch('/api/enquiries');
+      const response = await fetch(`${API_URL}/api/enquiries`);
       if (!response.ok) throw new Error('Failed to fetch enquiries');
       return await response.json();
     } catch (error) {

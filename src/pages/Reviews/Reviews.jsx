@@ -9,7 +9,7 @@ import { api } from '../../services/api';
 import { FaStar } from 'react-icons/fa';
 import { io } from 'socket.io-client';
 
-const socket = io();
+const socket = io(import.meta.env.VITE_API_URL || '');
 
 const Reviews = () => {
   const [reviews, setReviews] = useState([]);

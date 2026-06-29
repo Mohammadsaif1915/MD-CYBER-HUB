@@ -28,7 +28,7 @@ const AdminEnquiries = () => {
     loadEnquiries();
 
     // Socket.IO real-time updates
-    const socket = io('http://localhost:3001');
+    const socket = io(import.meta.env.VITE_API_URL || '');
 
     socket.on('new_enquiry', (newEnquiry) => {
       setEnquiries((prev) => {
