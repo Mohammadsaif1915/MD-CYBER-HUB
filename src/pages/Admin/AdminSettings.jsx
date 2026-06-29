@@ -23,8 +23,8 @@ const AdminSettings = () => {
   };
 
   return (
-    <div style={{ maxWidth: '600px' }}>
-      <h2 style={{ fontFamily: 'Outfit', fontSize: '1.75rem', marginBottom: '1.5rem' }}>Portal Settings</h2>
+    <div style={{ maxWidth: '600px', width: '100%' }}>
+      <h2 style={{ fontFamily: 'Outfit', fontSize: 'clamp(1.35rem, 4vw, 1.75rem)', marginBottom: '1.5rem' }}>Portal Settings</h2>
 
       <div style={{ background: 'var(--color-card-dark)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '2rem' }}>
         {saveSuccess && (
