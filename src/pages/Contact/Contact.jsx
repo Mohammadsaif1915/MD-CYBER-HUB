@@ -22,9 +22,11 @@ const Contact = () => {
     try {
       await api.submitEnquiry(formData);
       setSubmitSuccess(true);
+      window.alert('Message Dispatched! Your enquiry details have been logged.');
       setFormData({ name: '', phone: '', email: '', subject: 'General Enquiry', message: '' });
     } catch (err) {
       console.error(err);
+      window.alert('Failed to send message. Please ensure the backend server is running and try again.');
     } finally {
       setSubmitting(false);
     }

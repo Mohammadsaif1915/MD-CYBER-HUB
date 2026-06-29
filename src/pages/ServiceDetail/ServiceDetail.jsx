@@ -95,10 +95,12 @@ const ServiceDetail = () => {
         customFields: customFields
       });
       setSubmitSuccess(true);
+      window.alert(`Thank You, ${formData.name}! Your enquiry has been submitted successfully.`);
       setFormData({ name: '', phone: '', email: '', message: '' });
       setCustomFields({});
     } catch (err) {
       console.error(err);
+      window.alert('Failed to submit enquiry. Please check your connection or try again later.');
     } finally {
       setSubmitting(false);
     }
