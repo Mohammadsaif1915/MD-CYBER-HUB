@@ -50,18 +50,21 @@ app.get('/api/enquiries', async (req, res) => {
 
 // POST new enquiry
 app.post('/api/enquiries', async (req, res) => {
-  const { name, email, phone, serviceId, serviceTitle, message, customFields } = req.body;
+  const { name, email, phone, serviceId, serviceTitle, subject, message, customFields } = req.body;
   
   const id = `ENQ-${Math.floor(1000 + Math.random() * 9000)}`;
   const status = 'pending';
   const date = new Date().toISOString().slice(0, 10);
   const customFieldsStr = JSON.stringify(customFields || {});
   
+  const resolvedServiceTitle = serviceTitle || subject || 'General Enquiry';
+  const resolvedSubject = subject || serviceTitle || 'General Enquiry';
+  
   try {
     runQuery(
-      `INSERT INTO enquiries (id, name, email, phone, service_id, service_title, message, status, date, custom_fields) 
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [id, name, email, phone, serviceId, serviceTitle, message, status, date, customFieldsStr]
+      `INSERT INTO enquiries (id, name, email, phone, service_id, service_title, subject, message, status, date, custom_fields) 
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [id, name, email, phone, serviceId || null, resolvedServiceTitle, resolvedSubject, message, status, date, customFieldsStr]
     );
 
     const newEnquiry = {
@@ -69,9 +72,10 @@ app.post('/api/enquiries', async (req, res) => {
       name,
       email,
       phone,
-      serviceId,
-      serviceTitle,
-      service: serviceTitle, // frontend compatibility
+      serviceId: serviceId || null,
+      serviceTitle: resolvedServiceTitle,
+      subject: resolvedSubject,
+      service: resolvedServiceTitle, // frontend compatibility
       message,
       status,
       date,

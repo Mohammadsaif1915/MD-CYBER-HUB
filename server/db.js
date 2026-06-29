@@ -66,6 +66,14 @@ export const initDB = () => {
     db.exec(reviewsSchema);
     console.log('Database schemas initialized.');
     
+    // Ensure subject column exists in case db was initialized without it
+    try {
+      db.exec("ALTER TABLE enquiries ADD COLUMN subject TEXT");
+      console.log("Added subject column to enquiries table.");
+    } catch (e) {
+      // Column might already exist, which is fine
+    }
+    
     // Seed default data if empty
     const checkEmpty = getQuery('SELECT COUNT(*) as count FROM enquiries');
     if (checkEmpty.count === 0) {
