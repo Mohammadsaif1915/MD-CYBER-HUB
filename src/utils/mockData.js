@@ -106,6 +106,7 @@ export const mockServices = [
     fee: '₹250',
     eligibility: 'All Indian citizens, companies, and organizations.',
     documentsRequired: [
+      'Form 49A (Indian Citizens) or Form 49AA (Foreign Citizens) properly filled',
       'Proof of Identity (Aadhaar Card, Passport, Voter ID)',
       'Proof of Address (Aadhaar Card, Utility Bills, Bank Statement)',
       'Proof of Date of Birth (Birth Certificate, Matriculation Certificate)',
@@ -137,7 +138,8 @@ export const mockServices = [
     documentsRequired: [
       'Proof of Date of Birth (Birth Certificate, School Leaving Certificate)',
       'Proof of Address (Water/Electricity bill, Aadhaar, Bank Statement, Gas Connection)',
-      'Non-ECR proof (Matriculation/10th passing certificate or higher)'
+      'Non-ECR proof (Matriculation/10th passing certificate or higher)',
+      'Standard Annexure forms (if applicable for minors, name change, etc.)'
     ],
     steps: [
       'Fill out our simplified information worksheet.',
@@ -166,7 +168,7 @@ export const mockServices = [
     documentsRequired: [
       'Aadhaar Card copy',
       'For Name/DOB corrections: Birth certificate, Passport, or Marksheet',
-      'For Address correction: Rent agreement, Voter ID, Utility Bills, or Bank Statement',
+      'For Address correction: Rent agreement, Voter ID, Utility Bills, or standard certificate by Gazetted Officer/MP/MLA/Tehsildar',
       'Active mobile number linked with Aadhaar for OTP authentication'
     ],
     steps: [
@@ -192,6 +194,7 @@ export const mockServices = [
     fee: '200rs',
     eligibility: 'Indian citizens aged 18 or above on the qualifying date.',
     documentsRequired: [
+      'Form 6 for Fresh Registration or Form 8 for Correction',
       'One passport-sized photograph',
       'Age Proof (10th marksheet, Birth Certificate, PAN, Passport)',
       'Address Proof (Aadhaar, Voter ID of family member, Utility Bill)'
@@ -219,7 +222,7 @@ export const mockServices = [
     documentsRequired: [
       'Salary slip or Employer income certificate (for salaried persons)',
       'IT Return filing copy (if applicable)',
-      'Land revenue receipt or declaration from local bodies (Pradhan/Ward Councillor)',
+      'Land revenue receipt or income declaration from local bodies (Pradhan/Ward Councillor/MLA)',
       'Aadhaar card and Residential proof'
     ],
     steps: [
@@ -244,9 +247,9 @@ export const mockServices = [
     fee: '2% of transfer value (nominal charges)',
     eligibility: 'Anyone wishing to transfer cash to an Indian bank account.',
     documentsRequired: [
-      'Sender mobile number',
-      'Receiver bank account number and IFSC code',
-      'Cash amount to transfer'
+      'Sender active mobile number (for OTP/receipts)',
+      'Receiver bank account number and correct IFSC code',
+      'Cash amount equivalent to transfer'
     ],
     steps: [
       'Provide receiver bank account and IFSC details.',
@@ -633,6 +636,66 @@ export const mockServices = [
       'Track status and receive service.'
     ],
     faq: []
+  },
+  {
+    id: 'learner-license',
+    title: 'Learner\'s License Application (2-Wheeler / 4-Wheeler)',
+    slug: 'learner-license',
+    categoryId: 'gov-ids',
+    categoryName: 'Government IDs & PAN',
+    shortDesc: 'Apply for a Learner\'s License online via Parivahan for motorcycles and light motor vehicles.',
+    longDesc: 'Start your driving journey by applying for a Learner\'s License. We assist you in submitting the online application, uploading required documents, paying the fees, and booking a slot for your test through the official Parivahan Sewa portal.',
+    price: 'Complete Online Registration',
+    processingTime: 'Instant Application, Test Slot Subject to Availability',
+    fee: '₹200 (App Fee) + ₹300 (Test Fee) per class. May vary slightly by state.',
+    eligibility: '16+ years for gearless, 18+ years for geared/LMV, 20+ years for commercial.',
+    documentsRequired: [
+      'Proof of Age (Birth Certificate, 10th Marksheet, PAN)',
+      'Proof of Address (Aadhaar, Voter ID, Utility Bills)',
+      'Form 1 (Physical fitness self-declaration)',
+      'Form 1A (Medical Certificate for applicants over 40 or commercial vehicles)',
+      'Recent Passport-size photographs'
+    ],
+    steps: [
+      'Verify age and eligibility.',
+      'Fill Form 2 and self-declarations (Form 1/1A).',
+      'Upload documents and pay Parivahan fees.',
+      'Book Learner\'s License test slot at the nearest RTO.',
+      'Take the test and download your Learner\'s License upon passing.'
+    ],
+    faq: [
+      { q: 'Can I ride alone with a Learner\'s License?', a: 'No, you must be accompanied by a person holding a valid permanent driving license, and your vehicle must display an \'L\' plate.' }
+    ]
+  },
+  {
+    id: 'permanent-dl',
+    title: 'Permanent Driving License',
+    slug: 'permanent-dl',
+    categoryId: 'gov-ids',
+    categoryName: 'Government IDs & PAN',
+    shortDesc: 'Apply for a Permanent Driving License after holding a valid Learner\'s License for 30 days.',
+    longDesc: 'Upgrade your Learner\'s License to a Permanent Driving License. We help you fill Form 4, submit necessary proofs, pay government fees, and book a permanent driving test slot on the Sarathi Parivahan portal.',
+    price: 'Slot Booking & Registration',
+    processingTime: 'Varies based on RTO Test Slot Availability',
+    fee: 'Approx ₹200 (Issuance) + ₹300 (Test Fee). May vary by state.',
+    eligibility: 'Must hold a valid Learner\'s License for at least 30 days but not more than 6 months.',
+    documentsRequired: [
+      'Valid Learner\'s License (held for at least 30 days)',
+      'Proof of Age (Birth Certificate, PAN, Passport)',
+      'Proof of Address (Aadhaar, Voter ID, Utility Bills)',
+      'Form 4 (Application for Permanent DL)',
+      'Recent color photographs'
+    ],
+    steps: [
+      'Ensure Learner\'s License has crossed 30 days.',
+      'Fill Form 4 online and upload documents.',
+      'Pay permanent license issuance and test fees.',
+      'Book a slot for your driving competency test.',
+      'Attend the test with your vehicle; the license is dispatched by post upon passing.'
+    ],
+    faq: [
+      { q: 'Do I need to bring my own vehicle for the driving test?', a: 'Yes, you must bring a vehicle of the same class for which you are applying for the driving test.' }
+    ]
   }
 ];
 
