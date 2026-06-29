@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { api } from '../../services/api';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
 import { FaFileAlt, FaFolder, FaEnvelopeOpen, FaStar } from 'react-icons/fa';
+import { io } from 'socket.io-client';
 
 const statusBadge = (status) => ({
   display: 'inline-block',
@@ -36,6 +37,42 @@ const AdminDashboard = () => {
       }
     };
     loadDashboardData();
+
+    // Socket.io for real-time dashboard updates
+    const socket = io(import.meta.env.VITE_API_URL || '');
+    
+    socket.on('new_enquiry', (newEnquiry) => {
+      // Prepend to recent enquiries list
+      setRecentEnquiries((prev) => {
+        const exists = prev.find((e) => e.id === newEnquiry.id);
+        if (exists) return prev;
+        return [newEnquiry, ...prev].slice(0, 5); // keep only top 5
+      });
+      // Update pending count stat
+      setStats((prevStats) => {
+        if (!prevStats) return prevStats;
+        return {
+          ...prevStats,
+          totalEnquiries: prevStats.totalEnquiries + 1,
+          pendingEnquiries: prevStats.pendingEnquiries + 1,
+        };
+      });
+    });
+
+    socket.on('enquiry_updated', (updatedEnquiry) => {
+      setRecentEnquiries((prev) =>
+        prev.map((enq) => (enq.id === updatedEnquiry.id ? updatedEnquiry : enq))
+      );
+      // We could also re-fetch stats to get exact pending count, but this is a lightweight approach.
+    });
+
+    socket.on('enquiry_deleted', (deletedId) => {
+      setRecentEnquiries((prev) => prev.filter((enq) => enq.id !== deletedId));
+    });
+
+    return () => {
+      socket.disconnect();
+    };
   }, []);
 
   if (loading) return <LoadingSpinner />;
