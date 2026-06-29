@@ -243,7 +243,7 @@ const AdminServices = () => {
     <div>
       {/* Toast */}
       {toast && (
-        <div style={{ position: 'fixed', top: '1.5rem', right: '1.5rem', zIndex: 3000, background: '#161620', border: '1px solid rgba(255,208,0,0.3)', color: '#fff', borderRadius: '10px', padding: '0.85rem 1.25rem', fontSize: '0.88rem', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', fontFamily: 'inherit' }}>
+        <div style={{ position: 'fixed', top: '1.5rem', right: '1rem', zIndex: 3000, background: '#161620', border: '1px solid rgba(255,208,0,0.3)', color: '#fff', borderRadius: '10px', padding: '0.85rem 1.25rem', fontSize: '0.88rem', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', fontFamily: 'inherit', maxWidth: 'calc(100vw - 2rem)' }}>
           {toast}
         </div>
       )}
@@ -251,55 +251,83 @@ const AdminServices = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
-          <h2 style={{ fontFamily: 'Outfit', fontSize: '1.75rem', margin: 0 }}>Manage Services</h2>
+          <h2 style={{ fontFamily: 'Outfit', fontSize: 'clamp(1.35rem, 4vw, 1.75rem)', margin: 0 }}>Manage Services</h2>
           <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', margin: '0.25rem 0 0' }}>{services.length} service{services.length !== 1 ? 's' : ''} total</p>
         </div>
-        <button style={S.btnPrimary} onClick={() => setModal('add')}>+ Add New Service</button>
+        <button style={S.btnPrimary} onClick={() => setModal('add')}>+ Add Service</button>
       </div>
 
-      {/* Table */}
-      <div style={{ background: 'var(--color-card-dark)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.5rem', overflowX: 'auto' }}>
-        {services.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '3rem', color: 'rgba(255,255,255,0.3)', fontSize: '0.9rem' }}>
-            No services yet. Click <strong style={{ color: '#FFD000' }}>+ Add New Service</strong> to get started.
-          </div>
-        ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '700px' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--color-border)', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
-                <th style={{ padding: '0.75rem 0.5rem' }}>#</th>
-                <th style={{ padding: '0.75rem 0.5rem' }}>Service Title</th>
-                <th style={{ padding: '0.75rem 0.5rem' }}>Category</th>
-                <th style={{ padding: '0.75rem 0.5rem' }}>Price Tag</th>
-                <th style={{ padding: '0.75rem 0.5rem' }}>Processing</th>
-                <th style={{ padding: '0.75rem 0.5rem', textAlign: 'right' }}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {services.map((item, i) => (
-                <tr key={item.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', fontSize: '0.88rem', transition: 'background 0.15s' }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}>
-                  <td style={{ padding: '0.9rem 0.5rem', color: 'rgba(255,255,255,0.3)', fontSize: '0.78rem' }}>{i + 1}</td>
-                  <td style={{ padding: '0.9rem 0.5rem', fontWeight: 600, maxWidth: '220px' }}>
-                    <div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.title}</div>
-                    {item.shortDesc && <div style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.75rem', marginTop: '0.2rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.shortDesc}</div>}
-                  </td>
-                  <td style={{ padding: '0.9rem 0.5rem' }}>
-                    <span style={S.badge('rgba(255,208,0,0.1)', '#FFD000')}>{item.categoryName || '—'}</span>
-                  </td>
-                  <td style={{ padding: '0.9rem 0.5rem', color: '#FFD000', fontSize: '0.82rem' }}>{item.price || '—'}</td>
-                  <td style={{ padding: '0.9rem 0.5rem', color: 'rgba(255,255,255,0.5)', fontSize: '0.82rem' }}>{item.processingTime || '—'}</td>
-                  <td style={{ padding: '0.9rem 0.5rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                    <button style={S.actionBtn('#FFD000')} onClick={() => setModal(item)}>✏️ Edit</button>
-                    <button style={S.actionBtn('#ff6b6b')} onClick={() => setDeleteTarget(item)}>🗑️ Delete</button>
-                  </td>
+      {/* Table + Card List */}
+      {services.length === 0 ? (
+        <div style={{ background: 'var(--color-card-dark)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '3rem', textAlign: 'center', color: 'rgba(255,255,255,0.3)', fontSize: '0.9rem' }}>
+          No services yet. Click <strong style={{ color: '#FFD000' }}>+ Add New Service</strong> to get started.
+        </div>
+      ) : (
+        <>
+          {/* Desktop Table */}
+          <div className="svc-table-wrap" style={{ background: 'var(--color-card-dark)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.5rem', overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '680px' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--color-border)', color: 'rgba(255,255,255,0.4)', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+                  <th style={{ padding: '0.65rem 0.5rem' }}>#</th>
+                  <th style={{ padding: '0.65rem 0.5rem' }}>Service Title</th>
+                  <th style={{ padding: '0.65rem 0.5rem' }}>Category</th>
+                  <th style={{ padding: '0.65rem 0.5rem' }}>Price</th>
+                  <th style={{ padding: '0.65rem 0.5rem' }}>Processing</th>
+                  <th style={{ padding: '0.65rem 0.5rem', textAlign: 'right' }}>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
+              </thead>
+              <tbody>
+                {services.map((item, i) => (
+                  <tr key={item.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', fontSize: '0.86rem', transition: 'background 0.15s' }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
+                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}>
+                    <td style={{ padding: '0.85rem 0.5rem', color: 'rgba(255,255,255,0.3)', fontSize: '0.76rem' }}>{i + 1}</td>
+                    <td style={{ padding: '0.85rem 0.5rem', fontWeight: 600, maxWidth: '200px' }}>
+                      <div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.title}</div>
+                      {item.shortDesc && <div style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.73rem', marginTop: '0.2rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.shortDesc}</div>}
+                    </td>
+                    <td style={{ padding: '0.85rem 0.5rem' }}>
+                      <span style={S.badge('rgba(255,208,0,0.1)', '#FFD000')}>{item.categoryName || '—'}</span>
+                    </td>
+                    <td style={{ padding: '0.85rem 0.5rem', color: '#FFD000', fontSize: '0.8rem' }}>{item.price || '—'}</td>
+                    <td style={{ padding: '0.85rem 0.5rem', color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem' }}>{item.processingTime || '—'}</td>
+                    <td style={{ padding: '0.85rem 0.5rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      <button style={S.actionBtn('#FFD000')} onClick={() => setModal(item)}>✏️ Edit</button>
+                      <button style={S.actionBtn('#ff6b6b')} onClick={() => setDeleteTarget(item)}>🗑️ Del</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card List */}
+          <div className="svc-card-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            {services.map((item) => (
+              <div key={`mob-${item.id}`} style={{ background: 'var(--color-card-dark)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.93rem', flex: 1 }}>{item.title}</div>
+                  <span style={S.badge('rgba(255,208,0,0.1)', '#FFD000')}>{item.categoryName || '—'}</span>
+                </div>
+                {item.shortDesc && <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginBottom: '0.5rem' }}>{item.shortDesc}</div>}
+                <div style={{ display: 'flex', gap: '1rem', fontSize: '0.78rem', color: 'rgba(255,255,255,0.5)', marginBottom: '0.75rem' }}>
+                  {item.price && <span>💰 {item.price}</span>}
+                  {item.processingTime && <span>⏱ {item.processingTime}</span>}
+                </div>
+                <div style={{ display: 'flex', gap: '0.6rem' }}>
+                  <button style={{ ...S.actionBtn('#FFD000'), marginLeft: 0, flex: 1, textAlign: 'center' }} onClick={() => setModal(item)}>✏️ Edit</button>
+                  <button style={{ ...S.actionBtn('#ff6b6b'), marginLeft: 0, flex: 1, textAlign: 'center' }} onClick={() => setDeleteTarget(item)}>🗑️ Delete</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      <style>{`
+        @media (min-width: 641px) { .svc-card-list { display: none !important; } }
+        @media (max-width: 640px) { .svc-table-wrap { display: none !important; } .svc-card-list { display: flex !important; } }
+      `}</style>
 
       {/* Modals */}
       {modal && (

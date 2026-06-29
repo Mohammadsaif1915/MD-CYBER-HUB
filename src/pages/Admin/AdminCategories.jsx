@@ -206,7 +206,7 @@ const AdminCategories = () => {
     <div>
       {/* Toast */}
       {toast && (
-        <div style={{ position: 'fixed', top: '1.5rem', right: '1.5rem', zIndex: 3000, background: '#161620', border: '1px solid rgba(255,208,0,0.3)', color: '#fff', borderRadius: '10px', padding: '0.85rem 1.25rem', fontSize: '0.88rem', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', fontFamily: 'inherit' }}>
+        <div style={{ position: 'fixed', top: '1.5rem', right: '1rem', zIndex: 3000, background: '#161620', border: '1px solid rgba(255,208,0,0.3)', color: '#fff', borderRadius: '10px', padding: '0.85rem 1.25rem', fontSize: '0.88rem', boxShadow: '0 8px 32px rgba(0,0,0,0.4)', fontFamily: 'inherit', maxWidth: 'calc(100vw - 2rem)' }}>
           {toast}
         </div>
       )}
@@ -214,10 +214,10 @@ const AdminCategories = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
-          <h2 style={{ fontFamily: 'Outfit', fontSize: '1.75rem', margin: 0 }}>Manage Categories</h2>
+          <h2 style={{ fontFamily: 'Outfit', fontSize: 'clamp(1.35rem, 4vw, 1.75rem)', margin: 0 }}>Manage Categories</h2>
           <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', margin: '0.25rem 0 0' }}>{categories.length} categor{categories.length !== 1 ? 'ies' : 'y'} total</p>
         </div>
-        <button style={S.btnPrimary} onClick={() => setModal('add')}>+ Add New Category</button>
+        <button style={S.btnPrimary} onClick={() => setModal('add')}>+ Add Category</button>
       </div>
 
       {/* Grid of category cards */}
