@@ -105,13 +105,3 @@ MD_CYBER_HUB/
 ├── package.json
 └── README.md
 ```
-
----
-
-## 🛡️ Admin Panel Credentials
-
-To manage user requests:
-1. Navigate to `/admin` in the app.
-2. Enter the staff credentials:
-   - **Username:** `MDCYBERHUB15`
-   - **Password:** `Mdsaif@z6`
