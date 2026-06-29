@@ -1,4 +1,5 @@
-import sqlite3 from 'sqlite3';
+/* server/db.js */
+import Database from 'better-sqlite3';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -7,44 +8,34 @@ const __dirname = path.dirname(__filename);
 
 const dbPath = path.join(__dirname, 'data', 'enquiries.db');
 
-const db = new sqlite3.Database(dbPath, (err) => {
-  if (err) {
-    console.error('Database connection error:', err.message);
-  } else {
-    console.log('Connected to SQLite database at:', dbPath);
-  }
-});
+let db;
+try {
+  db = new Database(dbPath, { verbose: console.log });
+  console.log('Connected to SQLite database (better-sqlite3) at:', dbPath);
+} catch (err) {
+  console.error('Database connection error:', err.message);
+  throw err;
+}
 
-// Helper for Promisified DB calls
+// Helper for DB calls - Synchronous
 export const runQuery = (sql, params = []) => {
-  return new Promise((resolve, reject) => {
-    db.run(sql, params, function (err) {
-      if (err) reject(err);
-      else resolve({ id: this.lastID, changes: this.changes });
-    });
-  });
+  const stmt = db.prepare(sql);
+  const info = stmt.run(params);
+  return { id: info.lastInsertRowid, changes: info.changes };
 };
 
 export const getQuery = (sql, params = []) => {
-  return new Promise((resolve, reject) => {
-    db.get(sql, params, (err, row) => {
-      if (err) reject(err);
-      else resolve(row);
-    });
-  });
+  const stmt = db.prepare(sql);
+  return stmt.get(params);
 };
 
 export const allQuery = (sql, params = []) => {
-  return new Promise((resolve, reject) => {
-    db.all(sql, params, (err, rows) => {
-      if (err) reject(err);
-      else resolve(rows);
-    });
-  });
+  const stmt = db.prepare(sql);
+  return stmt.all(params);
 };
 
-// Initialize schema
-export const initDB = async () => {
+// Initialize schema - Synchronous
+export const initDB = () => {
   const enquiriesSchema = `
     CREATE TABLE IF NOT EXISTS enquiries (
       id TEXT PRIMARY KEY,
@@ -71,12 +62,12 @@ export const initDB = async () => {
     );
   `;
   try {
-    await runQuery(enquiriesSchema);
-    await runQuery(reviewsSchema);
+    db.exec(enquiriesSchema);
+    db.exec(reviewsSchema);
     console.log('Database schemas initialized.');
     
     // Seed default data if empty
-    const checkEmpty = await getQuery('SELECT COUNT(*) as count FROM enquiries');
+    const checkEmpty = getQuery('SELECT COUNT(*) as count FROM enquiries');
     if (checkEmpty.count === 0) {
       const defaultEnquiries = [
         { id: 'ENQ-9812', name: 'Rohan Sen', email: 'rohan@gmail.com', phone: '+919988776655', service_title: 'New PAN Card', message: 'I need to apply for PAN, please call back.', status: 'pending', date: '2026-06-28', custom_fields: '{}' },
@@ -85,7 +76,7 @@ export const initDB = async () => {
       ];
       
       for (const enq of defaultEnquiries) {
-        await runQuery(
+        runQuery(
           `INSERT INTO enquiries (id, name, email, phone, service_title, message, status, date, custom_fields) 
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [enq.id, enq.name, enq.email, enq.phone, enq.service_title, enq.message, enq.status, enq.date, enq.custom_fields]
@@ -94,7 +85,7 @@ export const initDB = async () => {
       console.log('Seeded default enquiries.');
     }
 
-    const checkReviewsEmpty = await getQuery('SELECT COUNT(*) as count FROM reviews');
+    const checkReviewsEmpty = getQuery('SELECT COUNT(*) as count FROM reviews');
     if (checkReviewsEmpty.count === 0) {
       const defaultReviews = [
         { id: 'REV-01', name: 'Sourav Ganguly', review: 'Very fast service for my PAN card application. Completely hassle free!', rating: 5, source: 'Google Reviews', createdAt: '2026-05-10T10:00:00.000Z' },
@@ -104,7 +95,7 @@ export const initDB = async () => {
       ];
       
       for (const rev of defaultReviews) {
-        await runQuery(
+        runQuery(
           `INSERT INTO reviews (id, name, review, rating, source, createdAt) VALUES (?, ?, ?, ?, ?, ?)`,
           [rev.id, rev.name, rev.review, rev.rating, rev.source, rev.createdAt]
         );

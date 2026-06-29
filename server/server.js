@@ -33,7 +33,7 @@ io.on('connection', (socket) => {
 // GET all enquiries
 app.get('/api/enquiries', async (req, res) => {
   try {
-    const rows = await allQuery('SELECT * FROM enquiries ORDER BY date DESC, id DESC');
+    const rows = allQuery('SELECT * FROM enquiries ORDER BY date DESC, id DESC');
     // Parse custom_fields back to objects
     const parsedRows = rows.map((row) => ({
       ...row,
@@ -58,7 +58,7 @@ app.post('/api/enquiries', async (req, res) => {
   const customFieldsStr = JSON.stringify(customFields || {});
   
   try {
-    await runQuery(
+    runQuery(
       `INSERT INTO enquiries (id, name, email, phone, service_id, service_title, message, status, date, custom_fields) 
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, name, email, phone, serviceId, serviceTitle, message, status, date, customFieldsStr]
@@ -102,8 +102,8 @@ app.patch('/api/enquiries/:id/status', async (req, res) => {
   const { status } = req.body;
   
   try {
-    await runQuery('UPDATE enquiries SET status = ? WHERE id = ?', [status, id]);
-    const updated = await getQuery('SELECT * FROM enquiries WHERE id = ?', [id]);
+    runQuery('UPDATE enquiries SET status = ? WHERE id = ?', [status, id]);
+    const updated = getQuery('SELECT * FROM enquiries WHERE id = ?', [id]);
     
     if (updated) {
       const parsedEnquiry = {
@@ -135,7 +135,7 @@ app.delete('/api/enquiries/:id', async (req, res) => {
   const { id } = req.params;
   
   try {
-    const result = await runQuery('DELETE FROM enquiries WHERE id = ?', [id]);
+    const result = runQuery('DELETE FROM enquiries WHERE id = ?', [id]);
     
     if (result.changes > 0) {
       // Broadcast delete event
@@ -155,7 +155,7 @@ app.delete('/api/enquiries/:id', async (req, res) => {
 // GET all reviews
 app.get('/api/reviews', async (req, res) => {
   try {
-    const rows = await allQuery('SELECT * FROM reviews ORDER BY createdAt DESC');
+    const rows = allQuery('SELECT * FROM reviews ORDER BY createdAt DESC');
     res.json(rows);
   } catch (error) {
     console.error('Error fetching reviews:', error);
@@ -171,7 +171,7 @@ app.post('/api/reviews', async (req, res) => {
   const actualSource = source || 'Direct Website Client';
   
   try {
-    await runQuery(
+    runQuery(
       `INSERT INTO reviews (id, name, review, rating, source, createdAt) VALUES (?, ?, ?, ?, ?, ?)`,
       [id, name, review, rating, actualSource, createdAt]
     );
@@ -192,7 +192,7 @@ app.post('/api/reviews', async (req, res) => {
 app.delete('/api/reviews/:id', async (req, res) => {
   const { id } = req.params;
   try {
-    const result = await runQuery('DELETE FROM reviews WHERE id = ?', [id]);
+    const result = runQuery('DELETE FROM reviews WHERE id = ?', [id]);
     if (result.changes > 0) {
       io.emit('review_deleted', id);
       res.json({ success: true });
