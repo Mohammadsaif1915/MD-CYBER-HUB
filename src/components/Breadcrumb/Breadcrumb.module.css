@@ -1,0 +1,37 @@
+/* src/components/Breadcrumb/Breadcrumb.module.css */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+}
+
+.link {
+  transition: var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--color-primary);
+}
+
+.separator {
+  margin: 0 var(--space-xs);
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.active {
+  color: var(--color-primary);
+  font-weight: 500;
+  pointer-events: none;
+}

@@ -1,0 +1,37 @@
+/* src/components/ScrollToTop/ScrollToTop.module.css */
+.scrollBtn {
+  position: fixed;
+  bottom: 85px; /* Offset to stay clear of other floating buttons on mobile */
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: var(--transition-normal);
+}
+
+.scrollBtn:hover {
+  background: var(--color-primary);
+  color: var(--color-bg-dark);
+  box-shadow: var(--shadow-glow-hover);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .scrollBtn {
+    width: 40px;
+    height: 40px;
+    bottom: 80px;
+    right: 15px;
+  }
+}

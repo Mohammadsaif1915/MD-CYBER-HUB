@@ -1,0 +1,43 @@
+/* src/components/FloatingCall/FloatingCall.module.css */
+.callBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #B21B1B 100%);
+  color: var(--color-text-main);
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(214, 40, 40, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: var(--transition-normal);
+}
+
+.callBtn:hover {
+  transform: scale(1.08) translateY(-3px);
+  box-shadow: 0 6px 25px rgba(214, 40, 40, 0.6);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(214, 40, 40, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0); }
+}
+
+.callBtn {
+  animation: pulse 2s infinite;
+}
+
+@media (max-width: 768px) {
+  .callBtn {
+    width: 46px;
+    height: 46px;
+    bottom: 15px;
+    left: 15px;
+  }
+}

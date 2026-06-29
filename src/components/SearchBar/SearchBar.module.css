@@ -1,0 +1,52 @@
+/* src/components/SearchBar/SearchBar.module.css */
+.searchContainer {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto var(--space-xl) auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-card-dark);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.searchContainerFocus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.searchIcon {
+  color: var(--color-primary);
+  margin-right: var(--space-sm);
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  flex: 1;
+  font-size: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--color-text-main);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.clearBtn {
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: var(--transition-fast);
+}
+
+.clearBtn:hover {
+  color: var(--color-secondary);
+}

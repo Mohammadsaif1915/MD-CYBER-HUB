@@ -1,0 +1,57 @@
+/* src/components/FAQAccordion/FAQAccordion.module.css */
+.accordion {
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-sm);
+  background: var(--color-card-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition: var(--transition-normal);
+}
+
+.accordionOpen {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: left;
+  background: transparent;
+  color: var(--color-text-main);
+  transition: var(--transition-fast);
+}
+
+.trigger:hover {
+  color: var(--color-primary);
+}
+
+.icon {
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.iconRotated {
+  transform: rotate(180deg);
+}
+
+.contentWrapper {
+  overflow: hidden;
+}
+
+.content {
+  padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}

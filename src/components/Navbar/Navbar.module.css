@@ -1,0 +1,239 @@
+/* src/components/Navbar/Navbar.module.css */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  transition: var(--transition-normal);
+  background: transparent;
+}
+
+.scrolled {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  height: 70px; /* Slimmer when scrolled */
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.logoText {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--color-text-main);
+  display: flex;
+  align-items: center;
+}
+
+.logoHighlight {
+  color: var(--color-primary);
+  margin-left: 2px;
+}
+
+.navMenu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  list-style: none;
+}
+
+.navLink {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  position: relative;
+  padding: 0.5rem 0;
+  transition: var(--transition-fast);
+}
+
+.navLink:hover {
+  color: var(--color-primary);
+}
+
+.activeLink {
+  color: var(--color-primary);
+}
+
+.activeLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+.rightActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.mobileToggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--color-text-main);
+  cursor: pointer;
+  z-index: 1100;
+}
+
+/* Mobile Menu Drawer */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100vh;
+  background: #121212;
+  border-left: 1px solid var(--color-border);
+  padding: var(--space-xxl) var(--space-lg) var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  z-index: 1050;
+  box-shadow: var(--shadow-lg);
+}
+
+.drawerMenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.drawerLink {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: var(--space-sm) 0;
+}
+
+.drawerLinkActive {
+  color: var(--color-primary);
+  border-left: 3px solid var(--color-primary);
+  padding-left: var(--space-sm);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1040;
+}
+
+@media (max-width: 1024px) {
+  .navMenu, .rightActions {
+    display: none;
+  }
+  
+  .mobileToggle {
+    display: block;
+  }
+}
+
+/* Staff Sign In — premium animated pill button */
+.signInBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, rgba(255, 208, 0, 0.12) 0%, rgba(214, 40, 40, 0.08) 100%);
+  border: 1px solid rgba(255, 208, 0, 0.3);
+  color: var(--color-primary);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Shimmer sweep on hover */
+.signInBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 208, 0, 0.3) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.signInBtn:hover::before {
+  left: 140%;
+}
+
+.signInBtn:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 18px rgba(255, 208, 0, 0.25), 0 0 0 1px rgba(255, 208, 0, 0.1);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+.signInBtn:active {
+  transform: translateY(0);
+}
+
+/* Staff Sign In — mobile drawer button */
+.signInBtnMobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, rgba(255, 208, 0, 0.1) 0%, rgba(214, 40, 40, 0.06) 100%);
+  border: 1px solid rgba(255, 208, 0, 0.25);
+  border-radius: 12px;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: 'Outfit', inherit;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.signInBtnMobile:hover {
+  background: linear-gradient(135deg, rgba(255, 208, 0, 0.18) 0%, rgba(214, 40, 40, 0.1) 100%);
+  border-color: rgba(255, 208, 0, 0.5);
+  box-shadow: 0 0 16px rgba(255, 208, 0, 0.2);
+  color: #fff;
+}
+

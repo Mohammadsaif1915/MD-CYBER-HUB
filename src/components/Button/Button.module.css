@@ -1,0 +1,72 @@
+/* src/components/Button/Button.module.css */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 0.75rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: var(--transition-normal);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #D8AF00 100%);
+  color: var(--color-bg-dark);
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 4px 15px rgba(255, 208, 0, 0.2);
+}
+
+.primary:hover {
+  box-shadow: 0 6px 20px rgba(255, 208, 0, 0.4);
+}
+
+.secondary {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #9E1B1B 100%);
+  color: var(--color-text-main);
+  border: 1px solid var(--color-secondary);
+  box-shadow: 0 4px 15px rgba(214, 40, 40, 0.25);
+}
+
+.secondary:hover {
+  box-shadow: 0 6px 20px rgba(214, 40, 40, 0.45);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-main);
+}
+
+.glass:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.outline:hover {
+  background: rgba(255, 208, 0, 0.1);
+  box-shadow: var(--shadow-glow);
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fullWidth {
+  width: 100%;
+}

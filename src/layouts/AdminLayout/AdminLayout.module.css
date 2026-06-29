@@ -1,0 +1,137 @@
+/* src/layouts/AdminLayout/AdminLayout.module.css */
+.adminWrapper {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  background: var(--color-bg-dark);
+}
+
+/* Sidebar Styling */
+.sidebar {
+  background: var(--color-card-dark);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: var(--space-xl);
+  color: var(--color-text-main);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brandHighlight {
+  color: var(--color-primary);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  list-style: none;
+  flex-grow: 1;
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
+
+.menuLink:hover {
+  background: rgba(255, 208, 0, 0.05);
+  color: var(--color-primary);
+}
+
+.menuLinkActive {
+  background: rgba(255, 208, 0, 0.1);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--color-secondary);
+  border-radius: var(--radius-md);
+  margin-top: auto;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.logoutBtn:hover {
+  background: rgba(214, 40, 40, 0.1);
+}
+
+/* Content Area */
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.adminHeader {
+  height: 70px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-xl);
+  background: var(--color-card-dark);
+}
+
+.headerTitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.adminProfile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-bg-dark);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adminMain {
+  padding: var(--space-xl);
+  flex-grow: 1;
+}
+
+@media (max-width: 1024px) {
+  .adminWrapper {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    display: none; /* In a real project we'd use a collapsible drawer, but for skeletons we make it simple or full responsive */
+  }
+}

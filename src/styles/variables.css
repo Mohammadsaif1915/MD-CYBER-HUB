@@ -1,0 +1,56 @@
+/* src/styles/variables.css */
+
+:root {
+  /* Color Palette */
+  --color-primary: #FFD000;         /* Golden Yellow */
+  --color-primary-rgb: 255, 208, 0;
+  --color-secondary: #D62828;       /* Crimson Red */
+  --color-secondary-rgb: 214, 40, 40;
+  --color-bg-dark: #0D0D0D;         /* Dark Background */
+  --color-card-dark: #1A1A1A;       /* Card / Section Background */
+  --color-text-main: #FFFFFF;       /* White text */
+  --color-text-muted: #A0A0A0;      /* Muted secondary gray */
+  --color-border: #2C2C2C;          /* Default subtle border */
+  --color-success: #2EC4B6;         /* Teal success green */
+
+  /* Glassmorphism Styles */
+  --glass-bg: rgba(26, 26, 26, 0.7);
+  --glass-border: rgba(255, 208, 0, 0.12);
+  --glass-border-hover: rgba(255, 208, 0, 0.3);
+  --glass-blur: blur(12px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+
+  /* Fonts */
+  --font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing system */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-xxl: 4rem;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.9);
+  --shadow-glow: 0 0 15px rgba(255, 208, 0, 0.2);
+  --shadow-glow-hover: 0 0 25px rgba(255, 208, 0, 0.45);
+
+  /* Borders & Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: all 0.15s ease;
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --max-width: 1280px;
+  --header-height: 80px;
+}
