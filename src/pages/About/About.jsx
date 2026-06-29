@@ -71,7 +71,7 @@ const About = () => {
               const Icon = val.icon;
               return (
                 <div key={index} style={{ background: 'var(--color-bg-dark)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '2rem', textAlign: 'center', transition: 'var(--transition-normal)' }}>
-                  <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'rgba(255, 208, 0, 0.08)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justify: 'center', margin: '0 auto 1.5rem auto' }}>
+                  <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'rgba(255, 208, 0, 0.08)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem auto' }}>
                     <Icon size={24} />
                   </div>
                   <h3 style={{ fontFamily: 'Outfit', fontSize: '1.2rem', marginBottom: '0.75rem' }}>{val.title}</h3>
